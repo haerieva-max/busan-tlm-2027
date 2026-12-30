@@ -78,6 +78,356 @@
     padding: 0 22px;
   }
 
+  /* Scroll progress hairline */
+  .scroll-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  /* === Infographics (Editorial UN style: hairline borders, crisp SVG icons, zero clutter) === */
+  .journey-band {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .journey-kicker {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .journey-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (min-width: 780px) {
+    .journey-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  }
+  .j-step {
+    position: relative;
+    padding: 16px 16px 18px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+  }
+  .j-step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .j-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .j-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--ink);
+  }
+  .j-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .j-desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* 5-day horizontal timeline strip */
+  .tlm-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 0 0 28px;
+  }
+  @media (min-width: 780px) {
+    .tlm-strip { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  }
+  .tlm-day {
+    padding: 14px 12px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 4px solid #7C8FA6;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tlm-day.culture { border-top-color: #2B8A6E; }
+  .tlm-day.main {
+    background: #E8F2F9;
+    border-color: #9CC7E4;
+    border-top-color: var(--accent);
+  }
+  .tlm-day-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .tlm-day.main .tlm-day-date { color: var(--accent); }
+  .tlm-day-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .tlm-day-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ICN -> Busan Route Flow Infographic */
+  .icn-infographic {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+    width: 100%;
+  }
+  .route-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 14px 16px;
+  }
+  .route-card.alt { border-left-color: #4F637A; }
+  .route-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .route-head svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
+  .route-card.alt .route-head svg { color: #4F637A; }
+  .route-badge {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: #E8F2F9;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .route-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .r-node {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 5px 9px;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .r-node.end {
+    background: #E8F2F9;
+    border-color: #9CC7E4;
+    color: var(--accent);
+  }
+  .r-arrow {
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .route-note {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--rule);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .route-note a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  /* Smooth anchor scrolling + offset for sticky header */
+  html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 124px; }
+  @media (min-width: 780px) { section[id] { scroll-margin-top: 112px; } }
+
+  /* Sticky section jump nav bar */
+  .sec-nav-wrap {
+    border-top: 1px solid var(--rule);
+    background: rgba(244, 246, 249, 0.94);
+  }
+  .sec-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 2px;
+  }
+  .sec-nav::-webkit-scrollbar { display: none; }
+  .sec-nav a {
+    flex-shrink: 0;
+    padding: 11px 12px 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2.5px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .sec-nav a:hover { color: var(--ink); }
+  .sec-nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Cultural Programme 4-stop visual infographic */
+  .cult-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid #2B8A6E;
+    padding: 20px;
+  }
+  .cult-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 14px;
+  }
+  .cult-head h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .cult-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .c-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1E6B55;
+    background: #E6F4EF;
+    padding: 3px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .cult-stops {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 780px) {
+    .cult-stops { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  }
+  .cult-stop {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .cult-step-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2B8A6E;
+    font-variant-numeric: tabular-nums;
+  }
+  .cult-stop-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .cult-stop-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .agenda-status-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .agenda-chip {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: #E8F2F9;
+    padding: 3px 9px;
+    border-radius: 3px;
+  }
+  .agenda-status-card h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .agenda-status-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    margin-left: 6px;
+    white-space: nowrap;
+  }
+  .map-link:hover { opacity: 0.78; }
+  .r-node a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dashed currentColor;
+  }
   /* Header */
   header {
     position: sticky;
@@ -98,10 +448,23 @@
   }
   .brand {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 10px;
     min-width: 0;
     white-space: nowrap;
+  }
+  .brand-logo {
+    height: 34px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+  }
+  @media (min-width: 780px) { .brand-logo { height: 42px; } }
+  .foot-logo {
+    height: 38px;
+    width: auto;
+    display: block;
+    margin-bottom: 12px;
   }
   .wordmark {
     font-family: var(--font-display);
@@ -225,6 +588,140 @@
     gap: 6px;
   }
   .text-link:hover { color: var(--accent); }
+
+  .dday-strip {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 0 18px;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2px;
+  }
+  .dday-num {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .dday-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .dday-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .dday-sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cal-btn {
+    background: transparent;
+    border: 0;
+    padding: 4px 0 2px;
+    cursor: pointer;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    border-bottom: 1.5px solid var(--rule-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cal-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .ledger-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    padding-top: 14px;
+  }
+  .weather-line {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .qr-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 24, 38, 0.56);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .qr-backdrop.open { display: flex; }
+  .qr-modal {
+    width: 100%;
+    max-width: 360px;
+    background: var(--surface);
+    border-top: 4px solid var(--accent);
+    padding: 26px 24px 24px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(12, 24, 38, 0.25);
+  }
+  .qr-modal h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .qr-modal p {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .qr-img {
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 14px;
+    display: block;
+    border: 1px solid var(--rule);
+    padding: 10px;
+    background: #fff;
+  }
+  .qr-url {
+    font-size: 13px;
+    color: var(--muted);
+    word-break: break-all;
+    margin-bottom: 18px;
+  }
+  .qr-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  .qr-btn-copy {
+    flex: 1;
+    min-height: 44px;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .qr-btn-copy:hover { background: var(--accent-hover); }
+  .qr-btn-close {
+    min-height: 44px;
+    padding: 0 18px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .qr-btn-close:hover { border-color: var(--ink); }
 
   /* Right editorial ledger facts */
   .fact-ledger {
@@ -695,11 +1192,12 @@
 </style>
 </head>
 <body>
+<div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
 
 <header>
   <div class="container nav">
     <a class="brand" href="#top">
-      <span class="wordmark">INSARAG</span>
+      <img class="brand-logo" src="data:image/png;base64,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" alt="INSARAG Preparedness Response">
       <span class="wordmark-sub" data-i18n="brandSub">Busan 2027</span>
     </a>
 
@@ -717,6 +1215,16 @@
       <button type="button" class="lang-btn" id="langToggle">한국어</button>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSfTS55Y8K8lrltbDXEHTLeQAhQG4nu37kLtSz8sX7aUAi0-6Q/viewform" class="nav-reg" data-i18n="ctaRegShort">Register</a>
     </div>
+  </div>
+  <div class="sec-nav-wrap">
+    <nav class="container sec-nav" aria-label="Page sections">
+      <a href="#agenda" data-i18n="navAgenda">Agenda</a>
+      <a href="#schedule" data-i18n="navSchedule">Schedule</a>
+      <a href="#hotels" data-i18n="navHotels">Hotels</a>
+      <a href="#practical" data-i18n="navTravel">Travel</a>
+      <a href="#contacts" data-i18n="navContacts">Contacts</a>
+      <a href="#faqs" data-i18n="navFaq">FAQ</a>
+    </nav>
   </div>
 </header>
 
@@ -739,6 +1247,13 @@
       </div>
 
       <div class="fact-ledger" aria-label="Meeting details">
+        <div class="dday-strip">
+          <span class="dday-num" id="ddayNum">D-31</span>
+          <div class="dday-meta">
+            <span class="dday-label" data-i18n="ddayLabel">Until Busan TLM Opens</span>
+            <span class="dday-sub" id="ddayClock">Busan KST (UTC+9)</span>
+          </div>
+        </div>
         <div class="fact-row">
           <span class="fact-label" data-i18n="f1l">Dates</span>
           <span class="fact-val" data-i18n="f1v">30 Jan – 3 Feb 2027</span>
@@ -755,9 +1270,58 @@
           <span class="fact-label" data-i18n="f4l">Visa Support</span>
           <span class="fact-val"><mark class="hl" data-i18n="f4v">14+ days prior via email</mark></span>
         </div>
+        <div class="fact-row">
+          <span class="fact-label" data-i18n="weatherLabel">Busan Weather (Haeundae)</span>
+          <span class="weather-line" id="busanWeather">Loading… (Avg Feb 5.4°C)</span>
+        </div>
+        <div class="ledger-actions">
+          <button type="button" class="cal-btn" id="icsBtn" data-i18n="calBtn">Save to Calendar (.ics) ↓</button>
+          <button type="button" class="cal-btn" id="qrOpenBtn" data-i18n="qrBtn">Share QR Code</button>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Delegate Journey Infographic -->
+  <div class="journey-band" aria-label="Delegate quick steps">
+    <div class="container">
+      <div class="journey-kicker" data-i18n="jrKicker">At a Glance · Delegate Journey</div>
+      <div class="journey-grid">
+        <div class="j-step">
+          <div class="j-step-top">
+            <span class="j-num">01</span>
+            <svg class="j-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg>
+          </div>
+          <div class="j-title" data-i18n="jr1t">Check Visa / K-ETA</div>
+          <div class="j-desc" data-i18n="jr1d">Request support 14+ days before arrival if needed.</div>
+        </div>
+        <div class="j-step">
+          <div class="j-step-top">
+            <span class="j-num">02</span>
+            <svg class="j-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 11h1m4 0h1m-6 4h1m4 0h1"/></svg>
+          </div>
+          <div class="j-title" data-i18n="jr2t">Book Hotel</div>
+          <div class="j-desc" data-i18n="jr2d">L7 Haeundae special rate closes 7 Jan 2027.</div>
+        </div>
+        <div class="j-step">
+          <div class="j-step-top">
+            <span class="j-num">03</span>
+            <svg class="j-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>
+          </div>
+          <div class="j-title" data-i18n="jr3t">Submit Google Form</div>
+          <div class="j-desc" data-i18n="jr3d">One form for pickup, dietary needs &amp; visa support.</div>
+        </div>
+        <div class="j-step">
+          <div class="j-step-top">
+            <span class="j-num">04</span>
+            <svg class="j-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="j-title" data-i18n="jr4t">Arrive in Busan</div>
+          <div class="j-desc" data-i18n="jr4d">Pickup from PUS / KTX to The Westin Josun Busan.</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Key Topics -->
   <section id="agenda">
@@ -800,16 +1364,73 @@
         <p class="sec-sub" data-i18n="scSub">Accommodation window: 30 January – 3 February 2027 (5 days). Registration deadline listed in invitation: 28 December 2026.</p>
       </div>
 
+      <div class="tlm-strip" aria-label="5-day schedule overview">
+        <div class="tlm-day">
+          <span class="tlm-day-date" data-i18n="td1d">30 Jan · Sat</span>
+          <span class="tlm-day-label" data-i18n="td1l">Working Groups</span>
+          <span class="tlm-day-sub" data-i18n="td1s">Day 1 · Lunch included</span>
+        </div>
+        <div class="tlm-day">
+          <span class="tlm-day-date" data-i18n="td2d">31 Jan · Sun</span>
+          <span class="tlm-day-label" data-i18n="td2l">Working Groups</span>
+          <span class="tlm-day-sub" data-i18n="td2s">Day 2 · Lunch included</span>
+        </div>
+        <div class="tlm-day culture">
+          <span class="tlm-day-date" data-i18n="td3d">1 Feb · Mon</span>
+          <span class="tlm-day-label" data-i18n="td3l">Cultural Tour</span>
+          <span class="tlm-day-sub" data-i18n="td3s">UN Memorial · Gamcheon · Songdo</span>
+        </div>
+        <div class="tlm-day main">
+          <span class="tlm-day-date" data-i18n="td4d">2 Feb · Tue</span>
+          <span class="tlm-day-label" data-i18n="td4l">TLM Main · Day 1</span>
+          <span class="tlm-day-sub" data-i18n="td4s">Opening + Official Dinner</span>
+        </div>
+        <div class="tlm-day main">
+          <span class="tlm-day-date" data-i18n="td5d">3 Feb · Wed</span>
+          <span class="tlm-day-label" data-i18n="td5l">TLM Main · Day 2</span>
+          <span class="tlm-day-sub" data-i18n="td5s">Closing · Departures</span>
+        </div>
+      </div>
+
       <div class="sched-table" id="schedList"></div>
 
-      <div class="editorial-notes">
-        <div class="note-block">
-          <h3 data-i18n="cultTitle">Cultural Programme — 1 February 2027 (Tentative, 09:30)</h3>
-          <p data-i18n="cultBody">UN Memorial Cemetery in Korea (Nam-gu · English guided visit) → Gamcheon Culture Village (Saha-gu · ~30 min transfer) → Songdo Beach (Seo-gu · ~20 min transfer, coastal walk &amp; group photo) → Return (~40 min). No admission fee; group transport arranged.</p>
+      <div class="editorial-notes" style="grid-template-columns:1fr;gap:16px;">
+        <div class="cult-card">
+          <div class="cult-head">
+            <h3 data-i18n="cultTitle">Cultural Programme — 1 Feb 2027 (09:30, Tentative)</h3>
+          </div>
+          <div class="cult-badges">
+            <span class="c-badge" data-i18n="cb1">Free Admission</span>
+            <span class="c-badge" data-i18n="cb2">Group Bus Arranged</span>
+            <span class="c-badge" data-i18n="cb3">English Guide</span>
+          </div>
+          <div class="cult-stops">
+            <div class="cult-stop">
+              <span class="cult-step-num" data-i18n="cs1n">STOP 01 · 09:30</span>
+              <span class="cult-stop-name" data-i18n="cs1t">UN Memorial Cemetery</span>
+              <span class="cult-stop-meta" data-i18n="cs1m">Nam-gu · English guided visit</span>
+            </div>
+            <div class="cult-stop">
+              <span class="cult-step-num" data-i18n="cs2n">STOP 02 · ~30 min bus</span>
+              <span class="cult-stop-name" data-i18n="cs2t">Gamcheon Culture Village</span>
+              <span class="cult-stop-meta" data-i18n="cs2m">Saha-gu · Hilltop photo walk</span>
+            </div>
+            <div class="cult-stop">
+              <span class="cult-step-num" data-i18n="cs3n">STOP 03 · ~20 min bus</span>
+              <span class="cult-stop-name" data-i18n="cs3t">Songdo Beach</span>
+              <span class="cult-stop-meta" data-i18n="cs3m">Seo-gu · Coastal walk &amp; group photo</span>
+            </div>
+            <div class="cult-stop">
+              <span class="cult-step-num" data-i18n="cs4n">STOP 04 · ~40 min bus</span>
+              <span class="cult-stop-name" data-i18n="cs4t">Return to Hotel</span>
+              <span class="cult-stop-meta" data-i18n="cs4m">Haeundae · Evening free</span>
+            </div>
+          </div>
         </div>
-        <div class="note-block accent-top">
+        <div class="agenda-status-card">
+          <span class="agenda-chip" data-i18n="agChip">Pending Secretariat Confirmation</span>
           <h3 data-i18n="agNoteTitle">Detailed Official Agenda</h3>
-          <p data-i18n="agNoteBody">The detailed session-by-session agenda will be published here once officially confirmed by the INSARAG Secretariat.</p>
+          <p data-i18n="agNoteBody">Session-by-session timetable will be posted here as soon as confirmed by the INSARAG Secretariat.</p>
         </div>
       </div>
     </div>
@@ -851,12 +1472,12 @@
       <div class="prac-grid">
         <div>
           <h3 class="col-head" data-i18n="trHead">Arrival &amp; Transfers</h3>
-          <div class="kv-row"><strong data-i18n="tr1k">Primary Airport (PUS)</strong><span data-i18n="tr1v">Gimhae International Airport (PUS) — pickup &amp; transfer provided to The Westin Josun Hotel.</span></div>
-          <div class="kv-row"><strong data-i18n="tr2k">Busan Station (KTX)</strong><span data-i18n="tr2v">Pickup &amp; transfer provided to The Westin Josun Hotel (after confirming pickup point &amp; duty contact).</span></div>
-          <div class="kv-row"><strong data-i18n="tr3k">Via Incheon (ICN)</strong><span data-i18n="tr3v">Domestic flight (~1h excl. connections) OR AREX to Seoul Station + KTX to Busan (~4h total).</span></div>
-          <div class="kv-row"><strong data-i18n="tr4k">Required for Pickup</strong><span data-i18n-html="tr4v">Flight/train no., arrival date &amp; time, terminal/platform, hotel, and mobile number. Submit once via the form below — no separate email needed for standard requests.</span></div>
+          <div class="kv-row"><strong data-i18n="tr1k">Gimhae Airport (PUS)</strong><span data-i18n-html="tr1v">Pickup to The Westin Josun Busan.</span></div>
+          <div class="kv-row"><strong data-i18n="tr2k">Busan Station (KTX)</strong><span data-i18n-html="tr2v">Pickup to The Westin Josun Busan.</span></div>
+          <div class="kv-row" style="display:block;"><strong data-i18n="tr3k" style="display:block;margin-bottom:4px;">Via Incheon (ICN)</strong><div id="icnInfographic" class="icn-infographic"></div></div>
+          <div class="kv-row"><strong data-i18n="tr4k">Required for Pickup</strong><span data-i18n-html="tr4v">Submit flight/train no., arrival time, and contact via the form below.</span></div>
           <div style="margin-top:16px;">
-            <a href="https://forms.gle/LeM9akpxyHYokhgV7" class="btn-primary" data-i18n="btnArrivalForm">Submit Arrival, Dietary &amp; Visa Form →</a>
+            <a href="https://forms.gle/LeM9akpxyHYokhgV7" class="btn-primary" data-i18n="btnArrivalForm">Submit Arrival &amp; Visa Form →</a>
           </div>
         </div>
 
@@ -872,7 +1493,7 @@
       <div class="basics-grid">
         <div class="basics-item">
           <h3 data-i18n="gi1h">Visa &amp; Entry</h3>
-          <p data-i18n-html="gi1p">Check visa, K-ETA, or e-Arrival: visa.go.kr · k-eta.go.kr · e-arrivalcard.go.kr. If you need visa assistance, please email your request <mark class="hl">at least 14 days in advance</mark> to <mark class="hl-blue">haerieva@korea.kr</mark> (invitation letters: minsoo1219@gmail.com).</p>
+          <p data-i18n-html="gi1p">Check visa, K-ETA, or e-Arrival: visa.go.kr · k-eta.go.kr · e-arrivalcard.go.kr. Request visa support via the <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">Arrival &amp; Visa Form</a> <mark class="hl">at least 14 days in advance</mark>. Visa/passport copies: <mark class="hl-blue">haerieva@korea.kr</mark> · briansooho@nate.com. Invitation letters: minsoo1219@gmail.com (Mr. MinSoo RYU).</p>
         </div>
         <div class="basics-item">
           <h3 data-i18n="gi2h">Local Basics</h3>
@@ -911,6 +1532,7 @@
 
 <footer>
   <div class="container">
+    <img class="foot-logo" src="data:image/png;base64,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" alt="INSARAG Preparedness Response">
     <span class="foot-title">2027 INSARAG Team Leaders Meeting · Busan, Republic of Korea</span>
     <span data-i18n="footDesc">Hosted by Korea National Fire Agency (KNFA) · Agenda suggestions: insarag@un.org · Host inquiries: 2027tlm@gmail.com</span>
     <div class="copyright" data-i18n="footCopy">
@@ -918,6 +1540,20 @@
     </div>
   </div>
 </footer>
+
+
+<div class="qr-backdrop" id="qrBackdrop" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="qr-modal">
+    <h3 id="qrTitle" data-i18n="qrTitle">Scan to Open Guide</h3>
+    <p data-i18n="qrDesc">Share on lanyards, printed signage, or briefings.</p>
+    <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYAQMAAAC9QHvPAAAABlBMVEX///8MGCYMzje+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAB2klEQVRoge2ZPZKDMAyFlaFIyRF8FI4GR+MoHIEyRSZa/UJ2h7GdyZZPxbLgL81Dkh8yEaIe7PGSf8t+t+tk97HAYNrMokoO8mwpO9GN5UHZ7d4WwPQwIutjeFlS3p83pnmlUXX2BTAfMJKWkquam9NG5wKYDxiadanxLsBcM1nvvI0sucq8Ep0LYDqY3He0Z0a9e8+82JvAXDJnzJKarm/xvfwiwFwxpqWUNWuu2nWZtjH1vj/BdDBqd1zO8JCit9c9b2dPAPM9I95In6TPZHkH7jePfAZTZVRf0dVhT98UfuLIZzBtZifzSO4zrTlYzq7FGi2YPkZDfaax6jP5vd7BNJjZbs2rnz5ziN4ZOoNpMuYvbX+n06vLwpYNAEyVsW3GvrdVZ5+dbQ5R1juYFpNyznmVXhns+MhvRjA1Rq25z9DcmuvMYvd61+QlMB0M+fzx0Fvh+O7JegfzD8wU3mgheyc2X/PQJsFgmswRHHuUbVZDnuGA6WBCUpuzxZzDvbrPe/PnYGrMon+jr8bMvPic7XdPAFNhpjy7kUe5duh99AQwXQy7zlrnsf8wmM+YpcTsYi18xJ9cBXPNRL27//EzRM3VtxkamAbjkedfRHmWrZFeHczXDKIWP5mxaqFFrbDEAAAAAElFTkSuQmCC" alt="QR Code for 2027 INSARAG TLM Busan">
+    <div class="qr-url">https://haerieva-max.github.io/busan-tlm-2027/</div>
+    <div class="qr-btns">
+      <button type="button" class="qr-btn-copy" id="qrCopyBtn" data-i18n="qrCopy">Copy Link</button>
+      <button type="button" class="qr-btn-close" id="qrCloseBtn" data-i18n="qrClose">Close</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const I18N = {
@@ -938,7 +1574,32 @@ const I18N = {
     ctaArrivalForm: "Arrival & Visa Form →",
     ctaAdminPdf: "Admin Note (PDF) →",
     ctaMap: "Haeundae Map →",
-    btnArrivalForm: "Submit Arrival, Dietary & Visa Form →",
+    btnArrivalForm: "Submit Arrival & Visa Form →",
+    ddayLabel: "Until Opening (30 Jan 2027)",
+    navAgenda: "Agenda", navSchedule: "Schedule", navHotels: "Hotels", navTravel: "Travel", navContacts: "Contacts", navFaq: "FAQ",
+    cb1: "Free Admission", cb2: "Group Bus Arranged", cb3: "English Guide",
+    cs1n: "STOP 01 · 09:30", cs1t: "UN Memorial Cemetery", cs1m: "Nam-gu · English guided visit",
+    cs2n: "STOP 02 · ~30 min bus", cs2t: "Gamcheon Culture Village", cs2m: "Saha-gu · Hilltop photo walk",
+    cs3n: "STOP 03 · ~20 min bus", cs3t: "Songdo Beach", cs3m: "Seo-gu · Coastal walk & group photo",
+    cs4n: "STOP 04 · ~40 min bus", cs4t: "Return to Hotel", cs4m: "Haeundae · Evening free",
+    agChip: "Pending Secretariat Confirmation",
+    jrKicker: "At a Glance · Delegate Journey",
+    jr1t: "Check Visa / K-ETA", jr1d: "Request support 14+ days before arrival if needed.",
+    jr2t: "Book Hotel", jr2d: "L7 Haeundae special rate closes 7 Jan 2027.",
+    jr3t: "Submit Google Form", jr3d: "One form for pickup, dietary needs & visa support.",
+    jr4t: "Arrive in Busan", jr4d: "Pickup from PUS / KTX to The Westin Josun Busan.",
+    td1d: "30 Jan · Sat", td1l: "Working Groups", td1s: "Day 1 · Lunch included",
+    td2d: "31 Jan · Sun", td2l: "Working Groups", td2s: "Day 2 · Lunch included",
+    td3d: "1 Feb · Mon", td3l: "Cultural Tour", td3s: "UN Memorial · Gamcheon · Songdo",
+    td4d: "2 Feb · Tue", td4l: "TLM Main · Day 1", td4s: "Opening + Official Dinner",
+    td5d: "3 Feb · Wed", td5l: "TLM Main · Day 2", td5s: "Closing · Departures",
+    weatherLabel: "Busan Weather (Haeundae)",
+    calBtn: "Save to Calendar (.ics) ↓",
+    qrBtn: "Share QR Code",
+    qrTitle: "Scan to Open Guide",
+    qrDesc: "Share on lanyards, printed signage, or briefings.",
+    qrCopy: "Copy Link",
+    qrClose: "Close",
     f1l: "Dates",
     f1v: "30 Jan – 3 Feb 2027",
     f2l: "Venue",
@@ -971,14 +1632,14 @@ const I18N = {
     prTitle: "Arrival, Meals & Practical Info",
     prSub: "Essential logistics for international participants traveling to Busan.",
     trHead: "Arrival & Transfers",
-    tr1k: "Primary Airport (PUS)",
-    tr1v: "Gimhae International Airport (PUS) — pickup & transfer provided to The Westin Josun Hotel.",
+    tr1k: "Gimhae Airport (PUS)",
+    tr1v: 'Pickup to <a href="https://www.google.com/maps/search/?api=1&query=The+Westin+Josun+Busan" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;border-bottom:1px solid var(--accent);">The Westin Josun Busan</a>. <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Gimhae+International+Airport+Busan" target="_blank" rel="noopener">📍 PUS Map</a>',
     tr2k: "Busan Station (KTX)",
-    tr2v: "Pickup & transfer provided to The Westin Josun Hotel (after confirming pickup point & duty contact).",
+    tr2v: 'Pickup to <a href="https://www.google.com/maps/search/?api=1&query=The+Westin+Josun+Busan" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;border-bottom:1px solid var(--accent);">The Westin Josun Busan</a>. <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Busan+Station+KTX" target="_blank" rel="noopener">📍 KTX Map</a>',
     tr3k: "Via Incheon (ICN)",
-    tr3v: "Domestic flight (~1h excl. connections) OR AREX to Seoul Station + KTX to Busan (~4h total).",
+    tr3v: '<strong>① Korean Air Transit Flight (ICN→PUS):</strong> Must be booked on the same ticket (stay airside, follow <em>Transfer</em> signs; immigration &amp; bags at PUS). Korean Air 24/7 English (worldwide): <a href="tel:+82226562001" style="color:var(--accent);font-weight:700;">+82-2-2656-2001</a> · Korea: <a href="tel:15882001" style="color:var(--accent);font-weight:700;">1588-2001</a> · <a href="https://www.koreanair.com/contents/footer/customer-support/service-center" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">koreanair.com (Service Center →)</a><br><strong>② Via Gimpo Airport (GMP):</strong> Clear immigration &amp; collect bags at ICN → take the <strong>Airport Limousine Bus</strong> (~40–50 min) or <strong>AREX</strong> (Airport Railroad Express, ~35–40 min) to GMP → domestic flight to PUS (~1h).<br><strong>③ By Train (KTX):</strong> Clear immigration at ICN → take <strong>AREX</strong> (Airport Railroad Express) to <strong>Seoul Station</strong> (~43–60 min) → transfer to <strong>KTX</strong> (high-speed rail) to <strong>Busan Station</strong> (~2.5–3h; ~4h total).',
     tr4k: "Required for Pickup",
-    tr4v: "Flight/train no., arrival date & time, terminal/platform, hotel, and mobile number. Submit once via the form below — no separate email needed for standard requests.",
+    tr4v: "Submit flight/train no., arrival time, and contact via the form below.",
     mdHead: "Meals & Dress Code",
     md1k: "Host-Provided Meals",
     md1v: 'Lunches &amp; coffee breaks (30–31 Jan, 2–3 Feb) · Cultural lunch (1 Feb) · <mark class="hl">Official Dinner (2 Feb, Westin Josun)</mark>.',
@@ -989,7 +1650,7 @@ const I18N = {
     md4k: "Cultural Programme",
     md4v: "Warm casual clothing and comfortable shoes with good grip (avg Feb temp 5.4°C / 41.7°F).",
     gi1h: "Visa & Entry",
-    gi1p: 'Check visa, K-ETA, or e-Arrival: visa.go.kr · k-eta.go.kr · e-arrivalcard.go.kr. Request visa/invitation support via the <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">Arrival &amp; Visa Form</a> <mark class="hl">at least 14 days in advance</mark> (urgent or passport copy emails: <mark class="hl-blue">haerieva@korea.kr</mark> / minsoo1219@gmail.com).',
+    gi1p: 'Check visa, K-ETA, or e-Arrival: visa.go.kr · k-eta.go.kr · e-arrivalcard.go.kr. Request visa support via the <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">Arrival &amp; Visa Form</a> <mark class="hl">at least 14 days in advance</mark>. Visa/passport copies: <mark class="hl-blue">haerieva@korea.kr</mark> · briansooho@nate.com. Invitation letters: minsoo1219@gmail.com (Mr. MinSoo RYU).',
     gi2h: "Local Basics",
     gi2p: "KST (UTC+9) · English meeting / Korean local · 220V 60Hz (Type C/F) · KRW (≈ 1,300₩ = $1) · Country code +82.",
     gi3h: "Emergency Numbers",
@@ -1019,7 +1680,32 @@ const I18N = {
     ctaArrivalForm: "도착·비자 입력폼 →",
     ctaAdminPdf: "안내문 PDF →",
     ctaMap: "해운대 지도 →",
-    btnArrivalForm: "도착·식이·비자 지원 폼 작성 →",
+    btnArrivalForm: "도착·비자 폼 작성 →",
+    ddayLabel: "개막까지 (2027.1.30)",
+    navAgenda: "주요 안건", navSchedule: "일정", navHotels: "숙소·지도", navTravel: "이동·비자", navContacts: "연락처", navFaq: "FAQ",
+    cb1: "입장료 무료", cb2: "단체 버스 지원", cb3: "영어 해설",
+    cs1n: "01 · 09:30 출발", cs1t: "UN기념공원", cs1m: "남구 · 영어 가이드 해설",
+    cs2n: "02 · 차량 약 30분", cs2t: "감천문화마을", cs2m: "사하구 · 산책 및 포토타임",
+    cs3n: "03 · 차량 약 20분", cs3t: "송도해수욕장", cs3m: "서구 · 해안 산책 및 단체사진",
+    cs4n: "04 · 차량 약 40분", cs4t: "숙소 복귀", cs4m: "해운대 · 이후 자유 시간",
+    agChip: "INSARAG 사무국 확정 대기",
+    jrKicker: "한눈에 보기 · 참가자 준비 4단계",
+    jr1t: "비자·K-ETA 확인", jr1d: "필요 시 최소 14일 전까지 지원 요청.",
+    jr2t: "숙소 예약", jr2d: "L7 해운대 특가 마감: 2027년 1월 7일.",
+    jr3t: "통합 폼 제출", jr3d: "픽업·식이 제한·비자 지원 한 번에 신청.",
+    jr4t: "부산 도착", jr4d: "김해공항·부산역 → 웨스틴 조선 픽업.",
+    td1d: "1.30 (토)", td1l: "실무그룹(WG)", td1s: "1일차 · 중식 제공",
+    td2d: "1.31 (일)", td2l: "실무그룹(WG)", td2s: "2일차 · 중식 제공",
+    td3d: "2.1 (월)", td3l: "문화 프로그램", td3s: "UN기념공원·감천·송도",
+    td4d: "2.2 (화)", td4l: "TLM 본회의 1일차", td4s: "개회식 + 공식 만찬",
+    td5d: "2.3 (수)", td5l: "TLM 본회의 2일차", td5s: "폐회 · 귀국 이동",
+    weatherLabel: "부산 현재 날씨 (해운대)",
+    calBtn: "캘린더에 저장 (.ics) ↓",
+    qrBtn: "QR 코드 공유",
+    qrTitle: "스캔하여 안내 페이지 열기",
+    qrDesc: "명찰·현장 안내판·브리핑 자료에 바로 쓰실 수 있어요.",
+    qrCopy: "링크 복사",
+    qrClose: "닫기",
     f1l: "일정",
     f1v: "2027.1.30 – 2.3",
     f2l: "장소",
@@ -1052,14 +1738,14 @@ const I18N = {
     prTitle: "입국 · 식사 · 생활 안내",
     prSub: "부산 방문 해외 대표단을 위한 필수 실무 정보입니다.",
     trHead: "공항 도착 및 픽업",
-    tr1k: "김해국제공항 (PUS)",
-    tr1v: "웨스틴 조선 부산까지 픽업 및 셔틀 제공.",
+    tr1k: "김해공항 (PUS)",
+    tr1v: '<a href="https://www.google.com/maps/search/?api=1&query=The+Westin+Josun+Busan" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;border-bottom:1px solid var(--accent);">웨스틴 조선 부산</a> 픽업 지원. <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Gimhae+International+Airport+Busan" target="_blank" rel="noopener">📍 김해공항 지도</a>',
     tr2k: "부산역 (KTX)",
-    tr2v: "픽업 지점·담당자 확인 후 웨스틴 조선 부산까지 이동 지원.",
-    tr3k: "인천공항 (ICN) 경유 시",
-    tr3v: "국내선 약 1시간(환승 제외) 또는 AREX→서울역→KTX 부산역 약 4시간.",
-    tr4k: "픽업 신청 필수 정보",
-    tr4v: "항공/열차편명, 도착 일시, 터미널/플랫폼, 호텔, 휴대폰 번호. 아래 폼에 한 번만 입력하면 별도 이메일 없이 자동 접수됩니다.",
+    tr2v: '<a href="https://www.google.com/maps/search/?api=1&query=The+Westin+Josun+Busan" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;border-bottom:1px solid var(--accent);">웨스틴 조선 부산</a> 픽업 지원. <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Busan+Station+KTX" target="_blank" rel="noopener">📍 부산역 지도</a>',
+    tr3k: "인천공항 (ICN) 경유",
+    tr3v: '<strong>① 대한항공 환승전용 내항기 (ICN→PUS):</strong> 국제선과 <strong>동일 항공권</strong> 필수(면세구역 내 <em>Transfer</em> 표지 이동, 입국심사·수하물은 김해공항). 해외 24시간 영어: <a href="tel:+82226562001" style="color:var(--accent);font-weight:700;">+82-2-2656-2001</a> · 국내: <a href="tel:15882001" style="color:var(--accent);font-weight:700;">1588-2001</a> · <a href="https://www.koreanair.com/contents/footer/customer-support/service-center" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">koreanair.com (국가별 고객센터 →)</a><br><strong>② 김포공항(GMP) 국내선:</strong> 인천 입국·수하물 수령 후 <strong>공항리무진 버스</strong>(약 40~50분) 또는 <strong>AREX(공항철도)</strong>(약 35~40분)로 김포공항 이동 → 김해공항행 국내선(약 1시간).<br><strong>③ 기차(KTX) 이동:</strong> 인천 입국 후 <strong>AREX(공항철도)</strong> 타고 <strong>서울역</strong> 이동(약 43~60분) → <strong>KTX(고속철도)</strong> 환승 → 부산역 도착(약 2.5~3시간, 총 약 4시간).',
+    tr4k: "픽업 신청",
+    tr4v: "편명·도착 일시·연락처를 아래 폼으로 제출.",
     mdHead: "식사 및 복장 규정",
     md1k: "주최 측 제공 식사",
     md1v: '점심·커피브레이크(1/30~31, 2/2~3) · 문화행사 중식(2/1) · <mark class="hl">공식 만찬(2/2, 웨스틴 조선)</mark>.',
@@ -1070,7 +1756,7 @@ const I18N = {
     md4k: "문화 프로그램",
     md4v: "따뜻한 캐주얼 복장 및 미끄럼 방지 편한 신발 (부산 2월 평균 5.4°C / 41.7°F).",
     gi1h: "비자 및 입국",
-    gi1p: 'visa.go.kr · k-eta.go.kr · e-arrivalcard.go.kr 확인. 비자·초청장 지원은 <mark class="hl">최소 14일 전까지</mark> 상단 <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">도착·비자 입력폼</a>으로 접수해 주세요(여권 사본·긴급 문의: <mark class="hl-blue">haerieva@korea.kr</mark> / minsoo1219@gmail.com).',
+    gi1p: 'visa.go.kr · k-eta.go.kr · e-arrivalcard.go.kr 확인. <mark class="hl">최소 14일 전까지</mark> <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">도착·비자 입력폼</a> 접수. 비자·여권 사본: <mark class="hl-blue">haerieva@korea.kr</mark> · briansooho@nate.com. 공식 초청장: minsoo1219@gmail.com (Mr. MinSoo RYU).',
     gi2h: "기본 정보",
     gi2p: "KST(UTC+9) · 공식언어 영어/현지 한국어 · 220V 60Hz(C/F) · 원화(약 1,300원 = $1) · 국가번호 +82.",
     gi3h: "긴급 연락처",
@@ -1145,7 +1831,7 @@ const CONTACTS = [
     roleKo: "비자 지원",
     people: [
       { name: "Mr. SooHo CHANG", phone: "+82 10 6381 6247", email: "briansooho@nate.com" },
-      { name: "Ms. Haeri PARK", phone: "", email: "haerieva@korea.kr" }
+      { name: "Ms. Haeri PARK", phone: "+82 10 9057 0171", email: "haerieva@korea.kr", waBelowEmail: true }
     ]
   },
   { roleEn: "Logistics / Invitation", roleKo: "물류 · 초청장", people: [{ name: "Mr. MinSoo RYU", phone: "+82 10 9523 1219", email: "minsoo1219@gmail.com" }] },
@@ -1170,8 +1856,8 @@ const FAQS = [
     ko: ["어떤 식사가 제공되나요?", '1/30~31·2/2~3 중식·커피, 2/1 문화행사 중식, 2/2 공식 만찬(웨스틴 조선)이 제공됩니다. 조식과 나머지 석식은 개별 부담이며, 식이 제한 사항은 <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">도착·식이·비자 지원 폼 →</a>에 제출해 주세요.']
   },
   {
-    en: ["How do I request visa issuance support?", 'Submit your request via the <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">Arrival &amp; Visa Form →</a> at least 14 days in advance (no separate email needed). For passport copies or urgent assistance, email Ms. Haeri PARK (haerieva@korea.kr) or Mr. MinSoo RYU (minsoo1219@gmail.com).'],
-    ko: ["비자 발급 협조는 어떻게 요청하나요?", '최소 14일 전까지 <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">도착·비자 입력폼 →</a>으로 접수해 주세요(별도 이메일 불필요). 여권 사본 전달이나 긴급 문의는 Ms. Haeri PARK(haerieva@korea.kr) 또는 Mr. MinSoo RYU(minsoo1219@gmail.com)로 연락해 주세요.']
+    en: ["How do I request visa issuance support?", 'Submit your request via the <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">Arrival &amp; Visa Form →</a> at least 14 days in advance (no separate email needed). For passport copies or urgent visa assistance, email Ms. Haeri PARK (haerieva@korea.kr) or Mr. SooHo CHANG (briansooho@nate.com). For official invitation letters, contact Mr. MinSoo RYU (minsoo1219@gmail.com).'],
+    ko: ["비자 발급 협조는 어떻게 요청하나요?", '최소 14일 전까지 <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);">도착·비자 입력폼 →</a>으로 접수해 주세요(별도 이메일 불필요). 여권 사본 전달이나 긴급 비자 문의는 Ms. Haeri PARK(haerieva@korea.kr) 또는 Mr. SooHo CHANG(briansooho@nate.com), 공식 초청장 문의는 Mr. MinSoo RYU(minsoo1219@gmail.com)로 연락해 주세요.']
   },
   {
     en: ["Who can attend Working Group meetings?", "Working Group attendance on 30–31 January is restricted to approved WG members and invitees only. Please confirm exact times with your WG Co-Chairs."],
@@ -1236,11 +1922,12 @@ function renderAll() {
     item.className = "contact-row";
     const peopleHtml = c.people.map(p => {
       const waNum = p.phone ? p.phone.replace(/\D+/g, "") : "";
+      const waHtml = waNum ? `<a class="contact-wa" href="https://wa.me/${waNum}" target="_blank" rel="noopener"><span class="contact-wa-main">${waSvg}<span>${p.phone}</span></span><span class="contact-wa-sub">${waSubText}</span></a>` : "";
+      const mailHtml = `<a class="contact-mail" href="mailto:${p.email}">${mailSvg}<span>${p.email}</span></a>`;
       return `
       <div class="contact-person">
         <span class="contact-name">${p.name}</span>
-        ${waNum ? `<a class="contact-wa" href="https://wa.me/${waNum}" target="_blank" rel="noopener"><span class="contact-wa-main">${waSvg}<span>${p.phone}</span></span><span class="contact-wa-sub">${waSubText}</span></a>` : ""}
-        <a class="contact-mail" href="mailto:${p.email}">${mailSvg}<span>${p.email}</span></a>
+        ${mailHtml}${waHtml}
       </div>
     `;
     }).join("");
@@ -1263,13 +1950,211 @@ function renderAll() {
   });
 }
 
+function updateCountdownAndClock() {
+  const now = new Date();
+  // Target: 30 Jan 2027 09:00 KST (Working Groups start)
+  const target = new Date("2027-01-30T09:00:00+09:00");
+  const kstNow = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+  const targetDateOnly = new Date(2027, 0, 30);
+  const nowDateOnly = new Date(kstNow.getFullYear(), kstNow.getMonth(), kstNow.getDate());
+  const diffDays = Math.round((targetDateOnly - nowDateOnly) / 86400000);
+  const numEl = document.getElementById("ddayNum");
+  if (numEl) {
+    numEl.textContent = diffDays > 0 ? `D-${diffDays}` : (diffDays === 0 ? "D-DAY" : `D+${Math.abs(diffDays)}`);
+  }
+  const hh = String(kstNow.getHours()).padStart(2, "0");
+  const mm = String(kstNow.getMinutes()).padStart(2, "0");
+  const clockEl = document.getElementById("ddayClock");
+  if (clockEl) {
+    const hrsLeft = Math.max(0, Math.floor((target - now) / 3600000));
+    clockEl.textContent = lang === "en"
+      ? `Busan ${hh}:${mm} KST · ~${hrsLeft}h left`
+      : `부산 ${hh}:${mm} KST · 약 ${hrsLeft}시간 남음`;
+  }
+}
+
+document.getElementById("icsBtn").addEventListener("click", () => {
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//KNFA//2027 INSARAG TLM Busan//EN",
+    "BEGIN:VEVENT",
+    "UID:2027-insarag-tlm-busan@knfa",
+    "DTSTART;VALUE=DATE:20270130",
+    "DTEND;VALUE=DATE:20270204",
+    "SUMMARY:2027 INSARAG Team Leaders Meeting (Busan)",
+    "LOCATION:The Westin Josun Busan\\, 67 Dongbaek-ro\\, Haeundae-gu\\, Busan",
+    "DESCRIPTION:Official guide: https://haerieva-max.github.io/busan-tlm-2027/ | WG: 30-31 Jan\\, Cultural: 1 Feb\\, TLM: 2-3 Feb.",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "2027-INSARAG-TLM-Busan.ics";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+});
+
+window.addEventListener("scroll", () => {
+  const doc = document.documentElement;
+  const pct = (doc.scrollTop / Math.max(1, doc.scrollHeight - doc.clientHeight)) * 100;
+  document.getElementById("scrollBar").style.width = `${Math.min(100, pct)}%`;
+}, { passive: true });
+
 document.getElementById("langToggle").addEventListener("click", () => {
   lang = lang === "en" ? "ko" : "en";
   sessionStorage.setItem("busan_tlm_lang", lang);
   renderAll();
+  updateCountdownAndClock();
+  renderIcnInfographic();
+// Sticky section nav scroll-spy
+const navLinks = Array.from(document.querySelectorAll(".sec-nav a"));
+const spySections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+function updateActiveNav() {
+  const y = window.scrollY + 140;
+  let current = spySections[0] ? spySections[0].id : "";
+  for (const s of spySections) {
+    if (s.offsetTop <= y) current = s.id;
+  }
+  navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+}
+window.addEventListener("scroll", updateActiveNav, { passive: true });
+updateActiveNav();
+
 });
 
+function renderIcnInfographic() {
+  const el = document.getElementById("icnInfographic");
+  if (!el) return;
+  const planeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>';
+  const busSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>';
+  const trainSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M18 22l-2-3M8 15h.01M16 15h.01"/></svg>';
+  if (lang === "en") {
+    el.innerHTML = `
+      <div class="route-card">
+        <div class="route-head">${planeSvg}<span>① Korean Air Transit Flight (ICN → PUS)</span><span class="route-badge">Recommended</span></div>
+        <div class="route-flow">
+          <span class="r-node"><a href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">ICN Airside ↗</a></span><span class="r-arrow">→</span>
+          <span class="r-node">Follow "Transfer" Signs</span><span class="r-arrow">→</span>
+          <span class="r-node end"><a href="https://www.google.com/maps/search/?api=1&query=Gimhae+International+Airport+Busan" target="_blank" rel="noopener">PUS Immigration &amp; Bags ↗</a></span>
+        </div>
+        <div class="route-note">
+          Same ticket with international leg required (no separate booking).<br>
+          Korean Air 24/7 EN: <a href="tel:+82226562001">+82-2-2656-2001</a> · KR: <a href="tel:15882001">1588-2001</a> · <a href="https://www.koreanair.com/contents/footer/customer-support/service-center" target="_blank" rel="noopener">koreanair.com →</a>
+        </div>
+      </div>
+      <div class="route-card alt">
+        <div class="route-head">${busSvg}<span>② Via Gimpo Airport (GMP) · Domestic Flight</span></div>
+        <div class="route-flow">
+          <span class="r-node"><a href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">ICN Entry &amp; Bags ↗</a></span><span class="r-arrow">→</span>
+          <span class="r-node">Limousine Bus (~45m) / AREX (~40m)</span><span class="r-arrow">→</span>
+          <span class="r-node"><a href="https://www.google.com/maps/search/?api=1&query=Gimpo+International+Airport" target="_blank" rel="noopener">GMP ↗</a></span><span class="r-arrow">→</span>
+          <span class="r-node end"><a href="https://www.google.com/maps/search/?api=1&query=Gimhae+International+Airport+Busan" target="_blank" rel="noopener">Flight ~1h → PUS ↗</a></span>
+        </div>
+        <div class="route-note">AREX = Airport Railroad Express train connecting ICN, GMP &amp; Seoul Station.</div>
+      </div>
+      <div class="route-card alt">
+        <div class="route-head">${trainSvg}<span>③ KTX High-Speed Train (~4h total)</span></div>
+        <div class="route-flow">
+          <span class="r-node"><a href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">ICN Entry &amp; Bags ↗</a></span><span class="r-arrow">→</span>
+          <span class="r-node">AREX (~43–60m)</span><span class="r-arrow">→</span>
+          <span class="r-node"><a href="https://www.google.com/maps/search/?api=1&query=Seoul+Station" target="_blank" rel="noopener">Seoul Station ↗</a></span><span class="r-arrow">→</span>
+          <span class="r-node end"><a href="https://www.google.com/maps/search/?api=1&query=Busan+Station+KTX" target="_blank" rel="noopener">KTX 2.5–3h → Busan Stn ↗</a></span>
+        </div>
+        <div class="route-note">AREX = Airport Railroad Express · KTX = Korea Train Express (high-speed rail).</div>
+      </div>`;
+  } else {
+    el.innerHTML = `
+      <div class="route-card">
+        <div class="route-head">${planeSvg}<span>① 대한항공 환승전용 내항기 (ICN → PUS)</span><span class="route-badge">추천</span></div>
+        <div class="route-flow">
+          <span class="r-node"><a href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">인천 면세구역 ↗</a></span><span class="r-arrow">→</span>
+          <span class="r-node">"Transfer" 표지 이동</span><span class="r-arrow">→</span>
+          <span class="r-node end"><a href="https://www.google.com/maps/search/?api=1&query=Gimhae+International+Airport+Busan" target="_blank" rel="noopener">김해(PUS) 입국·수하물 ↗</a></span>
+        </div>
+        <div class="route-note">
+          국제선과 동일 항공권 필수 (단독 구매 불가).<br>
+          해외 24시간 영어: <a href="tel:+82226562001">+82-2-2656-2001</a> · 국내: <a href="tel:15882001">1588-2001</a> · <a href="https://www.koreanair.com/contents/footer/customer-support/service-center" target="_blank" rel="noopener">koreanair.com →</a>
+        </div>
+      </div>
+      <div class="route-card alt">
+        <div class="route-head">${busSvg}<span>② 김포공항(GMP) 경유 · 국내선</span></div>
+        <div class="route-flow">
+          <span class="r-node"><a href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">인천 입국·수하물 ↗</a></span><span class="r-arrow">→</span>
+          <span class="r-node">리무진(~45분) / AREX(~40분)</span><span class="r-arrow">→</span>
+          <span class="r-node"><a href="https://www.google.com/maps/search/?api=1&query=Gimpo+International+Airport" target="_blank" rel="noopener">GMP ↗</a></span><span class="r-arrow">→</span>
+          <span class="r-node end"><a href="https://www.google.com/maps/search/?api=1&query=Gimhae+International+Airport+Busan" target="_blank" rel="noopener">국내선 ~1h → PUS ↗</a></span>
+        </div>
+        <div class="route-note">AREX = 인천공항·김포공항·서울역을 잇는 공항철도.</div>
+      </div>
+      <div class="route-card alt">
+        <div class="route-head">${trainSvg}<span>③ KTX 고속철도 이동 (총 약 4시간)</span></div>
+        <div class="route-flow">
+          <span class="r-node"><a href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">인천 입국·수하물 ↗</a></span><span class="r-arrow">→</span>
+          <span class="r-node">AREX (~43~60분)</span><span class="r-arrow">→</span>
+          <span class="r-node"><a href="https://www.google.com/maps/search/?api=1&query=Seoul+Station" target="_blank" rel="noopener">서울역 ↗</a></span><span class="r-arrow">→</span>
+          <span class="r-node end"><a href="https://www.google.com/maps/search/?api=1&query=Busan+Station+KTX" target="_blank" rel="noopener">KTX 2.5~3h → 부산역 ↗</a></span>
+        </div>
+        <div class="route-note">AREX = 공항철도 · KTX = 한국 고속철도.</div>
+      </div>`;
+  }
+}
+
 renderAll();
+renderIcnInfographic();
+updateCountdownAndClock();
+setInterval(updateCountdownAndClock, 30000);
+
+const WMO_TEXT = {
+  en: { 0:"Clear", 1:"Mostly clear", 2:"Partly cloudy", 3:"Cloudy", 45:"Fog", 48:"Fog", 51:"Light drizzle", 61:"Light rain", 63:"Rain", 65:"Heavy rain", 71:"Light snow", 73:"Snow", 80:"Showers", 95:"Thunderstorm" },
+  ko: { 0:"맑음", 1:"대체로 맑음", 2:"구름 조금", 3:"흐림", 45:"안개", 48:"안개", 51:"이슬비", 61:"약한 비", 63:"비", 65:"강한 비", 71:"약한 눈", 73:"눈", 80:"소나기", 95:"뇌우" }
+};
+const WMO_ICON = c => c === 0 ? "☀️" : (c <= 2 ? "⛅" : (c === 3 ? "☁️" : (c >= 71 && c <= 77 ? "🌨️" : (c >= 51 ? "🌧️" : "🌫️"))));
+let lastWeather = null;
+function renderWeather() {
+  const el = document.getElementById("busanWeather");
+  if (!el) return;
+  if (!lastWeather) {
+    el.textContent = lang === "en" ? "Avg Feb: 5.4°C / 41.7°F" : "2월 평균: 5.4°C / 41.7°F";
+    return;
+  }
+  const desc = (WMO_TEXT[lang] && WMO_TEXT[lang][lastWeather.code]) || (lang === "en" ? "Local" : "현지");
+  const icon = WMO_ICON(lastWeather.code);
+  const f = Math.round(lastWeather.temp * 9 / 5 + 32);
+  el.textContent = lang === "en"
+    ? `${icon} ${lastWeather.temp}°C (${f}°F) · ${desc}`
+    : `${icon} ${lastWeather.temp}°C (${f}°F) · ${desc}`;
+}
+fetch("https://api.open-meteo.com/v1/forecast?latitude=35.1587&longitude=129.1604&current=temperature_2m,weather_code&timezone=Asia%2FSeoul")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => {
+    if (d && d.current) {
+      lastWeather = { temp: Math.round(d.current.temperature_2m), code: d.current.weather_code };
+      renderWeather();
+    }
+  })
+  .catch(() => renderWeather());
+
+const origLangBtn = document.getElementById("langToggle");
+origLangBtn.addEventListener("click", () => renderWeather());
+
+const qrBackdrop = document.getElementById("qrBackdrop");
+document.getElementById("qrOpenBtn").addEventListener("click", () => qrBackdrop.classList.add("open"));
+document.getElementById("qrCloseBtn").addEventListener("click", () => qrBackdrop.classList.remove("open"));
+qrBackdrop.addEventListener("click", (e) => { if (e.target === qrBackdrop) qrBackdrop.classList.remove("open"); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") qrBackdrop.classList.remove("open"); });
+document.getElementById("qrCopyBtn").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  try {
+    await navigator.clipboard.writeText("https://haerieva-max.github.io/busan-tlm-2027/");
+    btn.textContent = lang === "en" ? "Copied!" : "복사 완료!";
+    setTimeout(() => { btn.textContent = I18N[lang].qrCopy; }, 1600);
+  } catch {
+    btn.textContent = lang === "en" ? "Copy URL above" : "위 주소 복사";
+  }
+});
 </script>
 </body>
 </html>
