@@ -428,6 +428,38 @@
     text-decoration: none;
     border-bottom: 1px dashed currentColor;
   }
+  /* Latest Update urgent notice bar */
+  .update-bar {
+    background: #0C1826;
+    color: #F4F6F9;
+    font-size: 13.5px;
+    line-height: 1.45;
+    padding: 10px 0;
+  }
+  .update-bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .update-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: #F58220;
+    color: #0C1826;
+    padding: 2px 7px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .dress-alert {
+    color: #B91C1C;
+    font-weight: 700;
+    background: #FEF2F2;
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
   /* Header */
   header {
     position: sticky;
@@ -1229,6 +1261,12 @@
 </header>
 
 <main id="top">
+  <div class="update-bar" role="status" aria-live="polite">
+    <div class="container update-bar-inner">
+      <span class="update-tag">LATEST UPDATE</span>
+      <span data-i18n="latestUpdate">30 Dec · Visa support deadline: 10 Jan 2027, 23:59 KST · Detailed agenda pending Secretariat confirmation.</span>
+    </div>
+  </div>
   <section class="hero">
     <div class="container hero-grid">
       <div>
@@ -1274,9 +1312,15 @@
           <span class="fact-label" data-i18n="weatherLabel">Busan Weather (Haeundae)</span>
           <span class="weather-line" id="busanWeather">Loading… (Avg Feb 5.4°C)</span>
         </div>
+        <div class="fact-row">
+          <span class="fact-label" data-i18n="fxLabel">Exchange Rate (Est.)</span>
+          <span class="weather-line" id="fxRate">USD 1 ≈ ₩1,300 (est.)</span>
+        </div>
         <div class="ledger-actions">
-          <button type="button" class="cal-btn" id="icsBtn" data-i18n="calBtn">Save to Calendar (.ics) ↓</button>
-          <button type="button" class="cal-btn" id="qrOpenBtn" data-i18n="qrBtn">Share QR Code</button>
+          <a class="cal-btn" style="text-decoration:none;" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=2027+INSARAG+Team+Leaders+Meeting+(Busan)&amp;dates=20270130/20270204&amp;location=The+Westin+Josun+Busan,+67+Dongbaek-ro,+Haeundae-gu,+Busan,+South+Korea&amp;details=Official+guide:+https://haerieva-max.github.io/busan-tlm-2027/+%7C+WG:+30-31+Jan,+Cultural:+1+Feb,+TLM:+2-3+Feb" target="_blank" rel="noopener noreferrer" data-i18n="gcalBtn">+ Google Calendar ↗</a>
+          <button type="button" class="cal-btn" id="icsBtn" data-i18n="calBtn">Apple/Outlook (.ics)</button>
+          <button type="button" class="cal-btn" id="qrOpenBtn" data-i18n="qrBtn">Share QR</button>
+          <a class="cal-btn" style="text-decoration:none; color:var(--accent); border-color:var(--accent);" href="https://script.google.com/macros/s/AKfycbzmOzg8xXd-4xPMCPuqliYKPIV6ZFXwmw27U9ZLnnIOPbcSqSilXHC_3opWVUpYkx5i/exec" target="_blank" rel="noopener noreferrer" data-i18n="dirBtn">🔒 Participants Directory ↗</a>
         </div>
       </div>
     </div>
@@ -1485,7 +1529,7 @@
           <h3 class="col-head" data-i18n="mdHead">Meals &amp; Dress Code</h3>
           <div class="kv-row"><strong data-i18n="md1k">Host-Provided Meals</strong><span data-i18n-html="md1v">Lunches &amp; coffee breaks (30–31 Jan, 2–3 Feb) · Cultural lunch (1 Feb) · <mark class="hl">Official Dinner (2 Feb, Westin Josun)</mark>.</span></div>
           <div class="kv-row"><strong data-i18n="md2k">Own Expense</strong><span data-i18n-html="md2v">Breakfast and all other dinners. Submit dietary needs prior to the meeting via the <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);" target="_blank" rel="noopener noreferrer">Arrival, Dietary &amp; Visa Form →</a></span></div>
-          <div class="kv-row"><strong data-i18n="md3k">Meetings / Official Dinner</strong><span data-i18n="md3v">Meetings: business casual or formal team uniform · Opening &amp; Official Dinner: business attire or formal team uniform.</span></div>
+          <div class="kv-row"><strong data-i18n="md3k">Meetings / Official Dinner</strong><span data-i18n-html="md3v">Meetings: business casual or formal team uniform · Opening &amp; Official Dinner: business attire or formal team uniform.</span></div>
           <div class="kv-row"><strong data-i18n="md4k">Cultural Programme</strong><span data-i18n="md4v">Warm casual clothing and comfortable shoes with good grip (avg Feb temp 5.4°C / 41.7°F).</span></div>
         </div>
       </div>
@@ -1576,6 +1620,10 @@ const I18N = {
     ctaMap: "Haeundae Map →",
     btnArrivalForm: "Submit Arrival & Visa Form →",
     ddayLabel: "Until Opening (30 Jan 2027)",
+    latestUpdate: "30 Dec · Visa support deadline: 10 Jan 2027, 23:59 KST · Detailed agenda pending Secretariat confirmation.",
+    fxLabel: "Exchange Rate (Live / Est.)",
+    gcalBtn: "+ Google Calendar ↗",
+    dirBtn: "🔒 Participants Directory ↗",
     navAgenda: "Agenda", navSchedule: "Schedule", navHotels: "Hotels", navTravel: "Travel", navContacts: "Contacts", navFaq: "FAQ",
     cb1: "Free Admission", cb2: "Group Bus Arranged", cb3: "English Guide",
     cs1n: "STOP 01 · 09:30", cs1t: "UN Memorial Cemetery", cs1m: "Nam-gu · English guided visit",
@@ -1594,8 +1642,8 @@ const I18N = {
     td4d: "2 Feb · Tue", td4l: "TLM Main · Day 1", td4s: "Opening + Official Dinner",
     td5d: "3 Feb · Wed", td5l: "TLM Main · Day 2", td5s: "Closing · Departures",
     weatherLabel: "Busan Weather (Haeundae)",
-    calBtn: "Save to Calendar (.ics) ↓",
-    qrBtn: "Share QR Code",
+    calBtn: "Apple/Outlook (.ics)",
+    qrBtn: "Share QR",
     qrTitle: "Scan to Open Guide",
     qrDesc: "Share on lanyards, printed signage, or briefings.",
     qrCopy: "Copy Link",
@@ -1646,7 +1694,7 @@ const I18N = {
     md2k: "Own Expense",
     md2v: 'Breakfast and all other dinners. Submit dietary needs prior to the meeting via the <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);" target="_blank" rel="noopener noreferrer">Arrival, Dietary &amp; Visa Form →</a>',
     md3k: "Meetings / Official Dinner",
-    md3v: "Meetings: business casual or formal team uniform · Opening & Official Dinner: business attire or formal team uniform.",
+    md3v: 'Meetings: business casual or formal team uniform · <strong>Opening &amp; Official Dinner:</strong> <span class="dress-alert">Business attire or formal team uniform</span> (no casual sandals / flip-flops / Crocs).',
     md4k: "Cultural Programme",
     md4v: "Warm casual clothing and comfortable shoes with good grip (avg Feb temp 5.4°C / 41.7°F).",
     gi1h: "Visa & Entry",
@@ -1656,7 +1704,7 @@ const I18N = {
     gi3h: "Emergency Numbers",
     gi3p: 'Fire / Rescue / Ambulance: <mark class="hl">119</mark> (24H) · Police: <mark class="hl">112</mark> (24H) · Immigration Call Center: <mark class="hl-blue">1345</mark> (09:00–22:00).',
     ctTitle: "Points of Contact (KNFA)",
-    ctSub: 'Submit standard pickup, dietary, and visa requests via the <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);" target="_blank" rel="noopener noreferrer">Arrival &amp; Visa Form →</a> above. Use the contacts below for urgent changes, flight delays, passport copies, or direct inquiries.',
+    ctSub: 'Submit standard pickup, dietary, and visa requests via the <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);" target="_blank" rel="noopener noreferrer">Arrival &amp; Visa Form →</a> above. Registered delegates can also open the protected <a href="https://script.google.com/macros/s/AKfycbzmOzg8xXd-4xPMCPuqliYKPIV6ZFXwmw27U9ZLnnIOPbcSqSilXHC_3opWVUpYkx5i/exec" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);" target="_blank" rel="noopener noreferrer">Participants Directory ↗</a> (passcode sent via email/WhatsApp).',
     faqTitle: "FAQs",
     faqSub: "Key questions answered directly from the official invitation and Administrative Note.",
     footDesc: "Hosted by Korea National Fire Agency (KNFA) · Agenda suggestions: insarag@un.org · Host inquiries: 2027tlm@gmail.com",
@@ -1682,6 +1730,10 @@ const I18N = {
     ctaMap: "해운대 지도 →",
     btnArrivalForm: "도착·비자 폼 작성 →",
     ddayLabel: "개막까지 (2027.1.30)",
+    latestUpdate: "12.30 · 비자 지원 마감: 2027년 1월 10일 23:59 KST · 세부 공식 아젠다는 사무국 확정 후 업데이트 예정.",
+    fxLabel: "실시간 환율 (추정)",
+    gcalBtn: "+ 구글 캘린더 추가 ↗",
+    dirBtn: "🔒 참가자 디렉토리 ↗",
     navAgenda: "주요 안건", navSchedule: "일정", navHotels: "숙소·지도", navTravel: "이동·비자", navContacts: "연락처", navFaq: "FAQ",
     cb1: "입장료 무료", cb2: "단체 버스 지원", cb3: "영어 해설",
     cs1n: "01 · 09:30 출발", cs1t: "UN기념공원", cs1m: "남구 · 영어 가이드 해설",
@@ -1700,8 +1752,8 @@ const I18N = {
     td4d: "2.2 (화)", td4l: "TLM 본회의 1일차", td4s: "개회식 + 공식 만찬",
     td5d: "2.3 (수)", td5l: "TLM 본회의 2일차", td5s: "폐회 · 귀국 이동",
     weatherLabel: "부산 현재 날씨 (해운대)",
-    calBtn: "캘린더에 저장 (.ics) ↓",
-    qrBtn: "QR 코드 공유",
+    calBtn: "Apple/Outlook (.ics)",
+    qrBtn: "QR 코드",
     qrTitle: "스캔하여 안내 페이지 열기",
     qrDesc: "명찰·현장 안내판·브리핑 자료에 바로 쓰실 수 있어요.",
     qrCopy: "링크 복사",
@@ -1762,7 +1814,7 @@ const I18N = {
     gi3h: "긴급 연락처",
     gi3p: '화재·구조·구급: <mark class="hl">119</mark>(24시간) · 경찰: <mark class="hl">112</mark>(24시간) · 출입국외국인종합안내: <mark class="hl-blue">1345</mark>(09:00–22:00).',
     ctTitle: "주최 측 담당 연락처 (소방청)",
-    ctSub: '일반 픽업·식이·비자 요청은 위 <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);" target="_blank" rel="noopener noreferrer">도착·비자 입력폼 →</a>으로 접수해 주세요. 아래 연락처는 당일 지연·일정 변경·여권 사본 전달·직접 문의용입니다.',
+    ctSub: '일반 픽업·식이·비자 요청은 위 <a href="https://forms.gle/LeM9akpxyHYokhgV7" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);" target="_blank" rel="noopener noreferrer">도착·비자 입력폼 →</a>으로 접수해 주세요. 등록 참가자는 <a href="https://script.google.com/macros/s/AKfycbzmOzg8xXd-4xPMCPuqliYKPIV6ZFXwmw27U9ZLnnIOPbcSqSilXHC_3opWVUpYkx5i/exec" style="color:var(--accent);font-weight:700;border-bottom:1.5px solid var(--accent);" target="_blank" rel="noopener noreferrer">참가자 디렉토리 ↗</a>에서 국가·이름별로 검색할 수 있습니다 (비밀번호는 이메일·WhatsApp 별도 안내).',
     faqTitle: "자주 묻는 질문 (FAQ)",
     faqSub: "공식 초청문과 Administrative Note 내용을 기반으로 정리했습니다.",
     footDesc: "주최: 대한민국 소방청 (KNFA) · 안건 제안: insarag@un.org · 행사 문의: 2027tlm@gmail.com",
@@ -2155,6 +2207,29 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=35.1587&longitude=129.160
 
 const origLangBtn = document.getElementById("langToggle");
 origLangBtn.addEventListener("click", () => renderWeather());
+let lastFx = null;
+function renderFx() {
+  const el = document.getElementById("fxRate");
+  if (!el) return;
+  if (!lastFx) {
+    el.textContent = lang === "en" ? "USD 1 ≈ ₩1,300 (est.)" : "1 USD ≈ ₩1,300 (추정)";
+    return;
+  }
+  el.textContent = `USD 1 ≈ ₩${lastFx.usd.toLocaleString()} · EUR 1 ≈ ₩${lastFx.eur.toLocaleString()}`;
+}
+fetch("https://open.er-api.com/v6/latest/USD")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => {
+    if (d && d.rates && d.rates.KRW && d.rates.EUR) {
+      const usdKrw = Math.round(d.rates.KRW);
+      const eurKrw = Math.round(d.rates.KRW / d.rates.EUR);
+      lastFx = { usd: usdKrw, eur: eurKrw };
+      renderFx();
+    }
+  })
+  .catch(() => renderFx());
+origLangBtn.addEventListener("click", () => renderFx());
+
 
 const qrBackdrop = document.getElementById("qrBackdrop");
 document.getElementById("qrOpenBtn").addEventListener("click", () => qrBackdrop.classList.add("open"));
