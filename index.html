@@ -460,6 +460,53 @@
     padding: 1px 6px;
     border-radius: 3px;
   }
+  /* Prominent Participants Directory Banner */
+  .dir-banner {
+    margin-top: 22px;
+    background: #0C1826;
+    color: #FFFFFF;
+    padding: 18px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 20px;
+    border-left: 5px solid #009EDB;
+  }
+  .dir-banner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .dir-banner-title {
+    font-size: 17.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dir-banner-sub {
+    font-size: 13.5px;
+    color: #CBD5E1;
+    line-height: 1.45;
+  }
+  .dir-banner-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 22px;
+    background: #009EDB;
+    color: #FFFFFF !important;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 0;
+  }
+  .dir-banner-btn:hover { background: #0082B5; }
   /* Header */
   header {
     position: sticky;
@@ -1320,7 +1367,7 @@
           <a class="cal-btn" style="text-decoration:none;" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=2027+INSARAG+Team+Leaders+Meeting+(Busan)&amp;dates=20270130/20270204&amp;location=The+Westin+Josun+Busan,+67+Dongbaek-ro,+Haeundae-gu,+Busan,+South+Korea&amp;details=Official+guide:+https://haerieva-max.github.io/busan-tlm-2027/+%7C+WG:+30-31+Jan,+Cultural:+1+Feb,+TLM:+2-3+Feb" target="_blank" rel="noopener noreferrer" data-i18n="gcalBtn">+ Google Calendar ↗</a>
           <button type="button" class="cal-btn" id="icsBtn" data-i18n="calBtn">Apple/Outlook (.ics)</button>
           <button type="button" class="cal-btn" id="qrOpenBtn" data-i18n="qrBtn">Share QR</button>
-          <a class="cal-btn" style="text-decoration:none; color:var(--accent); border-color:var(--accent);" href="https://script.google.com/macros/s/AKfycbzmOzg8xXd-4xPMCPuqliYKPIV6ZFXwmw27U9ZLnnIOPbcSqSilXHC_3opWVUpYkx5i/exec" target="_blank" rel="noopener noreferrer" data-i18n="dirBtn">🔒 Participants Directory ↗</a>
+          <a class="btn-primary" style="min-height:42px; padding:0 16px; font-size:14px; text-decoration:none;" href="https://script.google.com/macros/s/AKfycbzmOzg8xXd-4xPMCPuqliYKPIV6ZFXwmw27U9ZLnnIOPbcSqSilXHC_3opWVUpYkx5i/exec" target="_blank" rel="noopener noreferrer" data-i18n="dirBtn">🔒 Participants Directory ↗</a>
         </div>
       </div>
     </div>
@@ -1363,6 +1410,13 @@
           <div class="j-title" data-i18n="jr4t">Arrive in Busan</div>
           <div class="j-desc" data-i18n="jr4d">Pickup from PUS / KTX to The Westin Josun Busan.</div>
         </div>
+      </div>
+      <div class="dir-banner">
+        <div class="dir-banner-text">
+          <div class="dir-banner-title" data-i18n="dirBanTitle">🔒 Participants Directory</div>
+          <div class="dir-banner-sub" data-i18n="dirBanSub">Search registered attendees by country, organization, or role. Passcode is sent separately via email &amp; WhatsApp.</div>
+        </div>
+        <a class="dir-banner-btn" href="https://script.google.com/macros/s/AKfycbzmOzg8xXd-4xPMCPuqliYKPIV6ZFXwmw27U9ZLnnIOPbcSqSilXHC_3opWVUpYkx5i/exec" target="_blank" rel="noopener noreferrer" data-i18n="dirBanBtn">Open Directory ↗</a>
       </div>
     </div>
   </div>
@@ -1624,6 +1678,9 @@ const I18N = {
     fxLabel: "Exchange Rate (Live / Est.)",
     gcalBtn: "+ Google Calendar ↗",
     dirBtn: "🔒 Participants Directory ↗",
+    dirBanTitle: "🔒 Participants Directory",
+    dirBanSub: "Search registered attendees by country, organization, or role. Passcode is sent separately via email & WhatsApp.",
+    dirBanBtn: "Open Directory ↗",
     navAgenda: "Agenda", navSchedule: "Schedule", navHotels: "Hotels", navTravel: "Travel", navContacts: "Contacts", navFaq: "FAQ",
     cb1: "Free Admission", cb2: "Group Bus Arranged", cb3: "English Guide",
     cs1n: "STOP 01 · 09:30", cs1t: "UN Memorial Cemetery", cs1m: "Nam-gu · English guided visit",
@@ -1734,6 +1791,9 @@ const I18N = {
     fxLabel: "실시간 환율 (추정)",
     gcalBtn: "+ 구글 캘린더 추가 ↗",
     dirBtn: "🔒 참가자 디렉토리 ↗",
+    dirBanTitle: "🔒 참가자 디렉토리 (Participants Directory)",
+    dirBanSub: "국가·소속·직책별로 등록 참가자를 검색할 수 있어요. 입장 비밀번호는 이메일·WhatsApp으로 별도 안내됩니다.",
+    dirBanBtn: "디렉토리 열기 ↗",
     navAgenda: "주요 안건", navSchedule: "일정", navHotels: "숙소·지도", navTravel: "이동·비자", navContacts: "연락처", navFaq: "FAQ",
     cb1: "입장료 무료", cb2: "단체 버스 지원", cb3: "영어 해설",
     cs1n: "01 · 09:30 출발", cs1t: "UN기념공원", cs1m: "남구 · 영어 가이드 해설",
